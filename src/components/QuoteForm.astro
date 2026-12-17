@@ -58,6 +58,7 @@ const turnstileEnabled = Boolean(turnstileSiteKey);
             <li>- We reply by your preferred contact method</li>
             <li>- We let you know if photos or a quick call will speed things up</li>
           </ul>
+          <p class="mt-3">Photos are optional. Include your name and area when texting.</p>
           <a
             class="mt-3 inline-flex rounded-full border border-ink/15 px-4 py-2 font-semibold text-ink hover:border-ink"
             href={business.smsHref}
@@ -289,14 +290,8 @@ const turnstileEnabled = Boolean(turnstileSiteKey);
         <li>- Your area or neighborhood</li>
         <li>- Service needed (fence, rock work, mulch, power wash, cleanup, or other)</li>
         <li>- Preferred timing (this week, next week, or flexible)</li>
+        <li>- This form accepts text only. You can send photos separately by phone.</li>
       </ul>
-      <p class="mt-3">Photos are optional. Send them separately by text.</p>
-      <a
-        class="inline-flex min-h-[44px] items-center font-semibold text-ink underline underline-offset-4"
-        href={business.smsHref}
-      >
-        Text photos to {business.phone}
-      </a>
     </div>
 
     <div class="grid gap-3 sm:grid-cols-3">
@@ -359,6 +354,20 @@ const turnstileEnabled = Boolean(turnstileSiteKey);
       <p>By submitting, you agree to be contacted by phone, text, or email about your request. No spam.</p>
       <p>We use your details only to reply about this quote and related scheduling.</p>
     </div>
+    {
+      !showInfoBox && (
+        <div class="rounded-xl border border-border bg-paper/70 p-4 text-sm text-ink-soft">
+          <p>Photos are optional. Text them with your name and area. A text does not submit this form.</p>
+          <a
+            class="inline-flex min-h-[44px] items-center font-semibold text-ink underline underline-offset-4"
+            href={business.smsHref}
+            data-ga-label="quote_form_text_photos"
+          >
+            Text photos to {business.phone}
+          </a>
+        </div>
+      )
+    }
   </form>
 </div>
 
