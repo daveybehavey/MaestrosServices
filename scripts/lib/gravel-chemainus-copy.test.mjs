@@ -103,3 +103,19 @@ test("gravel driveway service still has no verified project evidence records", (
   const files = fs.readdirSync(projectsDir).filter((name) => name.endsWith(".json"));
   assert.deepEqual(files, []);
 });
+
+test("quote form routes optional photos to the published SMS number", () => {
+  const component = read("src/components/QuoteForm.astro");
+  const form = component.match(/<form\b[\s\S]*?<\/form>/)?.[0] || "";
+  const details = form.split("Helpful quote details")[1]?.split("</div>")[0] || "";
+  assert.match(details, /Photos are optional/);
+  assert.match(details, /<a\s[^>]*href=\{business\.smsHref\}[^>]*>\s*Text photos to \{business\.phone\}\s*<\/a>/);
+  assert.doesNotMatch(component, /form with your town, photos/i);
+  const business = read("src/data/business.ts");
+  const tel = business.match(/phoneTel:\s*"([+][0-9]+)"/)?.[1];
+  const display = business.match(/phone:\s*"([^"]+)"/)?.[1];
+  const sms = business.match(/smsHref:\s*"([^"]+)"/)?.[1];
+  assert.ok(tel && display);
+  assert.equal(sms, "sms:" + tel);
+  assert.equal("+1" + display.replace(/\D/g, ""), tel);
+});
