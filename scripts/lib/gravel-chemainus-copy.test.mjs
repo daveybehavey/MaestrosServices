@@ -15,6 +15,16 @@ test("Chemainus gravel blog quote CTAs preselect gravel, not driveway grading", 
   assert.equal(source.includes("service=driveway"), false);
 });
 
+test("Chemainus guide distinguishes the quote form from the photo option", () => {
+  const guide = read("src/content/blog/gravel-driveway-preparation-chemainus.md");
+  const formLinks = [...guide.matchAll(/\[([^\]]+)\]\(\/quote\?service=gravel#quote\)/g)];
+  assert.ok(formLinks.length > 0);
+  for (const [, label] of formLinks) {
+    assert.doesNotMatch(label, /photos?|^\//i);
+  }
+  assert.match(guide, /\[quote page\]\(\/quote\?service=gravel\).*Text photos for a quote/);
+});
+
 test("Chemainus gravel location page heading stays conservative", () => {
   const source = read("src/pages/services/[serviceSlug]/[locationSlug].astro");
   assert.match(source, /isChemainusGravel/);

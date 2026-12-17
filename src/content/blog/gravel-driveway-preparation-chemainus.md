@@ -54,7 +54,7 @@ A practical gravel repair or refresh is often a good fit when:
 - the issue looks localized rather than construction-level
 - you want a cleaner, more usable surface without overselling a full rebuild
 
-Send photos for a quick first look: [/quote?service=gravel#quote](/quote?service=gravel#quote)
+[Describe your driveway in the gravel quote form](/quote?service=gravel#quote). To send photos, open the [quote page](/quote?service=gravel) and choose **Text photos for a quote**.
 
 ## When the Job May Need a Larger Driveway Contractor
 
@@ -90,7 +90,7 @@ If you are not sure whether a smaller repair will be enough, that is normal. Pho
 
 Next helpful pages:
 
-- [Send photos for a gravel driveway quote](/quote?service=gravel#quote)
+- [Request a gravel driveway quote](/quote?service=gravel#quote)
 - [Gravel driveway preparation near Chemainus](/services/gravel-driveway-installation/chemainus/)
 - [Driveway grading near Chemainus](/services/driveway-grading/chemainus/)
 - [Driveway grading and gravel FAQ](/driveway-faq/)
