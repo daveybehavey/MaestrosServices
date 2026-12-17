@@ -113,3 +113,24 @@ test("gravel driveway service still has no verified project evidence records", (
   const files = fs.readdirSync(projectsDir).filter((name) => name.endsWith(".json"));
   assert.deepEqual(files, []);
 });
+
+test("quote form routes optional photos to the published SMS number", () => {
+  const component = read("src/components/QuoteForm.astro");
+  const form = component.match(/<form\b[\s\S]*?<\/form>/)?.[0] || "";
+  const submit = form.indexOf('type="submit"');
+  const photos = form.indexOf('href={business.smsHref}');
+  assert.ok(submit >= 0 && photos > submit, "keep the form submit action before the SMS link");
+  assert.match(form, /!showInfoBox\s*&&[\s\S]*?href=\{business\.smsHref\}/);
+  assert.match(form, /Photos are optional/);
+  assert.match(form, /with your name and area/);
+  assert.match(form, /<a\s[^>]*href=\{business\.smsHref\}[^>]*>\s*Text photos to \{business\.phone\}\s*<\/a>/);
+  assert.match(form, /data-ga-label="quote_form_text_photos"/);
+  assert.doesNotMatch(component, /form with your town, photos/i);
+  const business = read("src/data/business.ts");
+  const tel = business.match(/phoneTel:\s*"([+][0-9]+)"/)?.[1];
+  const display = business.match(/phone:\s*"([^"]+)"/)?.[1];
+  const sms = business.match(/smsHref:\s*"([^"]+)"/)?.[1];
+  assert.ok(tel && display);
+  assert.equal(sms, "sms:" + tel);
+  assert.equal("+1" + display.replace(/\D/g, ""), tel);
+});
